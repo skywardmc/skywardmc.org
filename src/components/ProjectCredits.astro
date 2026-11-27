@@ -80,31 +80,20 @@ const coloredCreditSections = await Promise.all(
 		),
 	})),
 );
-const sectionClass =
-	align === "end"
-		? "mt-4 text-end flex flex-col gap-4"
-		: align === "center"
-			? "mt-4 text-center flex flex-col gap-4"
-			: "mt-4 text-start flex flex-col gap-4";
-const usersClass =
-	align === "end"
-		? "flex flex-wrap items-end justify-end gap-2"
-		: align === "center"
-			? "flex flex-wrap items-center justify-center gap-2"
-			: "flex flex-wrap items-start justify-start gap-2";
+const alignment = {
+	start: { text: "text-start", items: "items-start", justify: "justify-start" },
+	center: {
+		text: "text-center",
+		items: "items-center",
+		justify: "justify-center",
+	},
+	end: { text: "text-end", items: "items-end", justify: "justify-end" },
+}[align];
 ---
 
 <div class="not-prose">
 	{showIntroduction && (
-		<div
-			class={
-				align === "end"
-					? "flex items-center justify-end gap-4"
-					: align === "center"
-						? "flex items-center justify-center gap-4"
-						: "flex items-center justify-start gap-4"
-			}
-		>
+		<div class={`flex items-center ${alignment.justify} gap-4`}>
 			<img
 				src={icon}
 				alt={`${project} icon`}
@@ -112,15 +101,7 @@ const usersClass =
 				loading="lazy"
 				fetchpriority="low"
 			/>
-			<p
-				class={
-					align === "end"
-						? "max-w-sm text-end"
-						: align === "center"
-							? "max-w-sm text-center"
-							: "max-w-sm text-start"
-				}
-			>
+			<p class={`max-w-sm ${alignment.text}`}>
 				{project} is made possible by the wonderfully talented Minecraft modding
 				community!
 			</p>
@@ -128,9 +109,11 @@ const usersClass =
 	)}
 
 	{coloredCreditSections.map(({ label, users }) => (
-		<div class={sectionClass}>
+		<div class={`mt-4 ${alignment.text} flex flex-col gap-4`}>
 			<p>{label}</p>
-			<div class={usersClass}>
+			<div
+				class={`flex flex-wrap ${alignment.items} ${alignment.justify} gap-2`}
+			>
 				{users.map(({ name, href, avatarUrl, since, until, avatarColors }) => (
 					<a
 						href={href}

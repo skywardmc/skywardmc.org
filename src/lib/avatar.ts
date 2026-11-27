@@ -1,4 +1,5 @@
 import { getColor } from "colorthief";
+import { cached } from "./cache";
 
 interface AvatarColors {
 	background: string;
@@ -7,23 +8,20 @@ interface AvatarColors {
 
 const colorCache = new Map<string, Promise<AvatarColors | undefined>>();
 
-export function getAvatarColors(
+async function loadAvatarColors(
 	url: string,
 ): Promise<AvatarColors | undefined> {
-	let colors = colorCache.get(url);
+	const response = await fetch(url);
 
-	if (!colors) {
-		colors = fetch(url).then(async (response) => {
-			if (!response.ok) return undefined;
+	if (!response.ok) return undefined;
 
-			const color = await getColor(Buffer.from(await response.arrayBuffer()));
+	const color = await getColor(Buffer.from(await response.arrayBuffer()));
 
-			return color
-				? { background: color.hex(), foreground: color.textColor }
-				: undefined;
-		});
-		colorCache.set(url, colors);
-	}
+	return color
+		? { background: color.hex(), foreground: color.textColor }
+		: undefined;
+}
 
-	return colors;
+export function getAvatarColors(url: string) {
+	return cached(colorCache, url, () => loadAvatarColors(url));
 }

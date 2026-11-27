@@ -12,7 +12,8 @@ interface Props {
 
 const { title, description, style = "skywardmc" } = Astro.props;
 const pageTitle = `${title} - SkywardMC`;
-const cardImage = `/branding/${style}/card.png`;
+const cardImage = new URL(`/branding/${style}/card.png`, Astro.site);
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -27,7 +28,7 @@ const cardImage = `/branding/${style}/card.png`;
 		<meta name="robots" content="index, follow" />
 		<meta name="author" content="SkywardMC" />
 
-		<link rel="canonical" href={Astro.url.pathname} />
+		<link rel="canonical" href={canonicalURL} />
 		<link
 			rel="icon"
 			type="image/svg+xml"
@@ -38,7 +39,7 @@ const cardImage = `/branding/${style}/card.png`;
 		<meta property="og:title" content={pageTitle} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
-		<meta property="og:url" content={Astro.url.pathname} />
+		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:image" content={cardImage} />
 
 		<meta name="twitter:card" content="summary_large_image" />

@@ -122,7 +122,9 @@ if (sourcePath) {
 						{new Date(commit.date).toLocaleString("en-US", {
 							dateStyle: "medium",
 							timeStyle: "short",
-						})}
+							timeZone: "UTC",
+						})}{" "}
+						UTC
 					</time>
 				</a>
 			)}
