@@ -30,7 +30,7 @@ These mods only run in singleplayer or server-side.
 - **[Moonrise](https://modrinth.com/mod/moonrise-opt)**: An official port of several Paper patches to Fabric. Supersedes several mods such as C2ME, ScalableLux, and Noisium. Not included out of the box as it is [incompatible with a wide variety of mods](https://github.com/Tuinity/Moonrise/issues).
 - **[Potatoptimize](https://modrinth.com/plugin/potatoptimize)**: Optimization mod that pools some patches from Paper and the author's own optimizations. Not included as it does not guarantee vanilla parity.
 - **[Sepals](https://modrinth.com/mod/sepals)**: An experimental optimization mod for improving logic performance. Not included as it is too experimental and does not guarantee vanilla parity.
-- **[TT20](https://modrinth.com/mod/tt20)**: Recalculates the amount of ticks that something takes based on the TPS, to improve the experience when the server is lagging. Not included as it has a couple issues regarding [breaking Vanilla features](https://github.com/snackbag/tt20/issues).
+- **[TT20](https://modrinth.com/mod/tt20)**: Recalculates the amount of ticks that something takes based on the TPS, to heavily improve the experience when the server is lagging. Not included as it does not guarantee vanilla parity.
 
 ## JVM arguments and memory allocation
 
