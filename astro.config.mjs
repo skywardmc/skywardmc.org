@@ -1,4 +1,4 @@
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
@@ -19,6 +19,35 @@ export default defineConfig({
 			{ protocol: "https", hostname: "**.modrinth.com" },
 		],
 	},
+	fonts: [
+		{
+			provider: fontProviders.fontsource(),
+			name: "Atkinson Hyperlegible Next",
+			cssVariable: "--font-atkinson-next",
+			weights: ["200 800"],
+			styles: ["normal"],
+			fallbacks: ["ui-sans-serif", "system-ui", "sans-serif"],
+			optimizedFallbacks: false,
+		},
+		{
+			provider: fontProviders.fontsource(),
+			name: "Atkinson Hyperlegible Mono",
+			cssVariable: "--font-atkinson-mono",
+			weights: ["200 800"],
+			styles: ["normal"],
+			fallbacks: ["ui-monospace", "monospace"],
+			optimizedFallbacks: false,
+		},
+		{
+			provider: fontProviders.fontsource(),
+			name: "Montserrat",
+			cssVariable: "--font-montserrat",
+			weights: ["700"],
+			styles: ["normal"],
+			fallbacks: ["ui-sans-serif", "system-ui", "sans-serif"],
+			optimizedFallbacks: false,
+		},
+	],
 	vite: {
 		plugins: [tailwindcss()],
 	},

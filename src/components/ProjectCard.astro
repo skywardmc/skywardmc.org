@@ -10,8 +10,12 @@ interface Props {
 const { href, logo, alt, background, logoHeight = "h-8" } = Astro.props;
 ---
 
-<a class="focus:scale-105 hover:scale-105" href={href}>
+<a
+	class="transition-transform motion-reduce:transition-none focus:scale-105 hover:scale-105 active:scale-95"
+	href={href}
+>
 	<article
+		transition:name={`project-${alt}`}
 		class="p-4 sm:p-6 h-full flex flex-col items-center justify-center text-center gap-2 text-skywardmc-black bg-center bg-cover rounded-xs"
 		style={`background-image: url(${background})`}
 	>

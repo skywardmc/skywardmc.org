@@ -3,10 +3,6 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@import "@fontsource-variable/montserrat";
-@import "@fontsource-variable/atkinson-hyperlegible-next";
-@import "@fontsource-variable/atkinson-hyperlegible-mono";
-
 @theme {
 	/* neutral colors (off* is typically used for text and site background, others are used for content backgrounds) */
 	/* TODO: come up with better variable names for these colors */
@@ -28,10 +24,9 @@
 	--color-skywardmc-violet: #cc4bbe;
 
 	/* font families */
-	--font-title: "Montserrat Variable", var(--font-sans), sans-serif;
-	--font-sans:
-		"Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
-	--font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
+	--font-title: var(--font-montserrat);
+	--font-sans: var(--font-atkinson-next);
+	--font-mono: var(--font-atkinson-mono);
 }
 
 :root {
@@ -127,4 +122,19 @@
 	--tw-prose-invert-code: var(--color-skywardmc-white);
 	--tw-prose-invert-th-borders: var(--color-skywardmc-offgray);
 	--tw-prose-invert-td-borders: var(--color-skywardmc-offgray);
+}
+
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(*):only-child,
+::view-transition-new(*):only-child {
+	animation: none;
+	mix-blend-mode: normal;
+}
+::view-transition-old(*):only-child {
+	opacity: 0;
+}
+
+[data-pagefind-announcer] {
+	display: contents;
 }
