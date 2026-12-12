@@ -6,22 +6,22 @@
 @theme {
 	/* neutral colors (off* is typically used for text and site background, others are used for content backgrounds) */
 	/* TODO: come up with better variable names for these colors */
-	--color-skywardmc-offwhite: hsl(200, 25%, 90%);
-	--color-skywardmc-white: hsl(200, 50%, 98%);
-	--color-skywardmc-offgray: hsl(200, 10%, 10%);
-	--color-skywardmc-gray: hsl(200, 10%, 20%);
+	--color-skywardmc-offwhite: oklch(90% 0.015 230);
+	--color-skywardmc-white: oklch(100% 0.015 230);
+	--color-skywardmc-offgray: oklch(20% 0.015 230);
+	--color-skywardmc-gray: oklch(30% 0.015 230);
 
 	/* oled color (only used for content backgrounds) */
-	--color-skywardmc-black: #000000;
+	--color-skywardmc-black: oklch(0% 0.015 230);
 
 	/* accent colors */
-	--color-skywardmc-red: #c85454;
-	--color-skywardmc-orange: #c78242;
-	--color-skywardmc-yellow: #c5bf45;
-	--color-skywardmc-green: #77b448;
-	--color-skywardmc-blue: #565be0;
-	--color-skywardmc-indigo: #7c47d3;
-	--color-skywardmc-violet: #cc4bbe;
+	--color-skywardmc-red: oklch(65% 0.15 30);
+	--color-skywardmc-orange: oklch(65% 0.15 60);
+	--color-skywardmc-yellow: oklch(65% 0.15 100);
+	--color-skywardmc-green: oklch(65% 0.15 150);
+	--color-skywardmc-blue: oklch(65% 0.15 270);
+	--color-skywardmc-purple: oklch(65% 0.15 300);
+	--color-skywardmc-pink: oklch(65% 0.15 350);
 
 	/* font families */
 	--font-title: var(--font-montserrat);
@@ -63,31 +63,31 @@
 }
 
 :root[data-style="adrenaline"] {
-	--color-skywardmc-offwhite: hsl(160, 25%, 90%);
-	--color-skywardmc-white: hsl(160, 25%, 98%);
-	--color-skywardmc-offgray: hsl(160, 10%, 10%);
-	--color-skywardmc-gray: hsl(160, 10%, 20%);
+	--color-skywardmc-offwhite: oklch(90% 0.015 170);
+	--color-skywardmc-white: oklch(100% 0.015 170);
+	--color-skywardmc-offgray: oklch(20% 0.015 170);
+	--color-skywardmc-gray: oklch(30% 0.015 170);
 }
 
 :root[data-style="additive"] {
-	--color-skywardmc-offwhite: hsl(0, 25%, 90%);
-	--color-skywardmc-white: hsl(0, 25%, 98%);
-	--color-skywardmc-offgray: hsl(0, 10%, 10%);
-	--color-skywardmc-gray: hsl(0, 10%, 20%);
+	--color-skywardmc-offwhite: oklch(90% 0.015 20);
+	--color-skywardmc-white: oklch(100% 0.015 20);
+	--color-skywardmc-offgray: oklch(20% 0.015 20);
+	--color-skywardmc-gray: oklch(30% 0.015 20);
 }
 
 :root[data-style="hammer"] {
-	--color-skywardmc-offwhite: hsl(260, 25%, 90%);
-	--color-skywardmc-white: hsl(260, 25%, 98%);
-	--color-skywardmc-offgray: hsl(260, 10%, 10%);
-	--color-skywardmc-gray: hsl(260, 10%, 20%);
+	--color-skywardmc-offwhite: oklch(90% 0.015 300);
+	--color-skywardmc-white: oklch(100% 0.015 300);
+	--color-skywardmc-offgray: oklch(20% 0.015 300);
+	--color-skywardmc-gray: oklch(30% 0.015 300);
 }
 
 :root[data-style="drill"] {
-	--color-skywardmc-offwhite: hsl(320, 25%, 90%);
-	--color-skywardmc-white: hsl(320, 25%, 98%);
-	--color-skywardmc-offgray: hsl(320, 10%, 10%);
-	--color-skywardmc-gray: hsl(320, 10%, 20%);
+	--color-skywardmc-offwhite: oklch(90% 0.015 340);
+	--color-skywardmc-white: oklch(100% 0.015 340);
+	--color-skywardmc-offgray: oklch(20% 0.015 340);
+	--color-skywardmc-gray: oklch(30% 0.015 340);
 }
 
 @utility prose-skywardmc {
