@@ -4,7 +4,6 @@ import Header from "../components/Header.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import { Font } from "astro:assets";
-import { ClientRouter } from "astro:transitions";
 
 interface Props {
 	title: string;
@@ -24,7 +23,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-		<ClientRouter />
 		<Font cssVariable="--font-atkinson-next" preload />
 		<Font cssVariable="--font-atkinson-mono" />
 		<Font cssVariable="--font-montserrat" />

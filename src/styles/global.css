@@ -124,6 +124,10 @@
 	--tw-prose-invert-td-borders: var(--color-skywardmc-offgray);
 }
 
+@view-transition {
+	navigation: auto;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root),
 ::view-transition-old(*):only-child,
