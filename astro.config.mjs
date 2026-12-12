@@ -10,6 +10,8 @@ import pagefind from "astro-pagefind";
 
 export default defineConfig({
 	site: "https://skywardmc.org",
+	prefetch: { prefetchAll: true },
+	experimental: { clientPrerender: true },
 	image: {
 		layout: "full-width",
 		remotePatterns: [
