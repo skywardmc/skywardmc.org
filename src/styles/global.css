@@ -15,13 +15,13 @@
 	--color-skywardmc-black: oklch(0% 0.015 230);
 
 	/* accent colors */
-	--color-skywardmc-red: oklch(65% 0.15 30);
-	--color-skywardmc-orange: oklch(65% 0.15 60);
-	--color-skywardmc-yellow: oklch(65% 0.15 100);
-	--color-skywardmc-green: oklch(65% 0.15 150);
-	--color-skywardmc-blue: oklch(65% 0.15 270);
-	--color-skywardmc-purple: oklch(65% 0.15 300);
-	--color-skywardmc-pink: oklch(65% 0.15 350);
+	--color-skywardmc-red: oklch(60% 0.15 30);
+	--color-skywardmc-orange: oklch(60% 0.15 60);
+	--color-skywardmc-yellow: oklch(60% 0.15 100);
+	--color-skywardmc-green: oklch(60% 0.15 150);
+	--color-skywardmc-blue: oklch(60% 0.15 270);
+	--color-skywardmc-purple: oklch(60% 0.15 300);
+	--color-skywardmc-pink: oklch(60% 0.15 350);
 
 	/* font families */
 	--font-title: var(--font-montserrat);
@@ -32,7 +32,6 @@
 :root {
 	color-scheme: light dark;
 
-	--radius: 0.25rem;
 	--radius-xs: 0.125rem;
 	--radius-sm: 0.25rem;
 	--radius-md: 0.375rem;
@@ -44,9 +43,7 @@
 }
 
 @supports (corner-shape: squircle) {
-	:root,
-	:host {
-		--radius: 0.5rem;
+	:root {
 		--radius-xs: 0.25rem;
 		--radius-sm: 0.5rem;
 		--radius-md: 0.75rem;
@@ -92,34 +89,36 @@
 
 @utility prose-skywardmc {
 	--tw-prose-body: var(--color-skywardmc-gray);
-	--tw-prose-headings: var(--color-skywardmc-offgray);
+	--tw-prose-headings: var(--color-skywardmc-gray);
 	--tw-prose-lead: var(--color-skywardmc-gray);
-	--tw-prose-links: var(--color-skywardmc-offgray);
-	--tw-prose-bold: var(--color-skywardmc-offgray);
-	--tw-prose-counters: var(--color-skywardmc-offgray);
-	--tw-prose-bullets: var(--color-skywardmc-offgray);
+	--tw-prose-links: var(--color-skywardmc-blue);
+	--tw-prose-bold: var(--color-skywardmc-gray);
+	--tw-prose-counters: var(--color-skywardmc-gray);
+	--tw-prose-bullets: var(--color-skywardmc-gray);
 	--tw-prose-hr: var(--color-skywardmc-offwhite);
-	--tw-prose-quotes: var(--color-skywardmc-offgray);
-	--tw-prose-quote-borders: var(--color-skywardmc-offgray);
+	--tw-prose-quotes: var(--color-skywardmc-gray);
+	--tw-prose-quote-borders: var(--color-skywardmc-gray);
 	--tw-prose-captions: var(--color-skywardmc-gray);
-	--tw-prose-code: var(--color-skywardmc-offgray);
-	--tw-prose-pre-code: var(--color-skywardmc-white);
-	--tw-prose-pre-bg: var(--color-skywardmc-gray);
+	--tw-prose-code: var(--color-skywardmc-gray);
+	--tw-prose-pre-code: var(--color-skywardmc-gray);
+	--tw-prose-pre-bg: var(--color-skywardmc-offwhite);
 	--tw-prose-th-borders: var(--color-skywardmc-offwhite);
 	--tw-prose-td-borders: var(--color-skywardmc-offwhite);
 
 	--tw-prose-invert-body: var(--color-skywardmc-offwhite);
-	--tw-prose-invert-headings: var(--color-skywardmc-white);
+	--tw-prose-invert-headings: var(--color-skywardmc-offwhite);
 	--tw-prose-invert-lead: var(--color-skywardmc-offwhite);
-	--tw-prose-invert-links: var(--color-skywardmc-white);
-	--tw-prose-invert-bold: var(--color-skywardmc-white);
-	--tw-prose-invert-counters: var(--color-skywardmc-white);
-	--tw-prose-invert-bullets: var(--color-skywardmc-white);
+	--tw-prose-invert-links: var(--color-skywardmc-blue);
+	--tw-prose-invert-bold: var(--color-skywardmc-offwhite);
+	--tw-prose-invert-counters: var(--color-skywardmc-offwhite);
+	--tw-prose-invert-bullets: var(--color-skywardmc-offwhite);
 	--tw-prose-invert-hr: var(--color-skywardmc-offgray);
-	--tw-prose-invert-quotes: var(--color-skywardmc-white);
-	--tw-prose-invert-quote-borders: var(--color-skywardmc-white);
+	--tw-prose-invert-quotes: var(--color-skywardmc-offwhite);
+	--tw-prose-invert-quote-borders: var(--color-skywardmc-offwhite);
 	--tw-prose-invert-captions: var(--color-skywardmc-offwhite);
-	--tw-prose-invert-code: var(--color-skywardmc-white);
+	--tw-prose-invert-code: var(--color-skywardmc-offwhite);
+	--tw-prose-invert-pre-code: var(--color-skywardmc-offwhite);
+	--tw-prose-invert-pre-bg: var(--color-skywardmc-offgray);
 	--tw-prose-invert-th-borders: var(--color-skywardmc-offgray);
 	--tw-prose-invert-td-borders: var(--color-skywardmc-offgray);
 }

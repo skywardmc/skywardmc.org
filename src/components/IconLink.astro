@@ -12,7 +12,10 @@ const { href, icon, class: className } = Astro.props;
 
 <a
 	href={href}
-	class:list={["inline-flex gap-1 items-center hover:underline", className]}
+	class:list={[
+		"inline-flex align-bottom gap-1 items-center hover:underline",
+		className,
+	]}
 >
 	{icon && <Icon name={icon} />}
 	<slot />
