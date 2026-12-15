@@ -27,12 +27,18 @@ Most mods are fine out of the box and don't typically need tweaking. They're alr
   - `count_children` to `false`
 - ModernFix
   - `mixin.perf.dynamic_entity_renderers` to `true`
-  - `mixin.perf.dynamic_resources` to `true` (excluding mc1.21.11)
   - `mixin.perf.faster_item_rendering` to `true`
 - Very Many Players _(server)_
   - `show_async_loading_messages` to `false`
+
+## 1.21.1 specific
+
+- ModernFix
+  - `mixin.perf.dynamic_resources` to `true`
 
 ## 1.20.1 specific
 
 - Cull Less Leaves
   - `randomRejection` from `0.2` to `0.0`
+- ModernFix
+  - `mixin.perf.dynamic_resources` to `true`
