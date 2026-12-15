@@ -9,6 +9,7 @@ const headers = {
 };
 const contributorCache = new Map<string, Promise<string[]>>();
 const userCache = new Map<string, Promise<GitHubUser>>();
+const fileContributorCache = new Map<string, Promise<Author[]>>();
 
 export interface GitHubUser {
 	username: string;
@@ -82,4 +83,33 @@ export function getGitHubUsers(usernames: string[]): Promise<GitHubUser[]> {
 			cached(userCache, key, () => loadGitHubUser(username)),
 		),
 	);
+}
+
+type Author = { login: string; html_url: string; avatar_url: string };
+
+async function loadFileContributors(path: string): Promise<Author[]> {
+	const url = `${API}/repos/skywardmc/skywardmc.org/commits?path=${encodeURIComponent(path)}&per_page=100`;
+	const response = await fetch(url, { headers });
+
+	if (!response.ok) {
+		throw new Error(`GitHub API request failed (${response.status}): ${url}`);
+	}
+
+	const commits = (await response.json()) as { author: Author | null }[];
+	const counts = new Map<string, { author: Author; count: number }>();
+
+	for (const { author } of commits) {
+		if (!author) continue;
+		const entry = counts.get(author.login) ?? { author, count: 0 };
+		entry.count++;
+		counts.set(author.login, entry);
+	}
+
+	return [...counts.values()]
+		.sort((a, b) => b.count - a.count)
+		.map(({ author }) => author);
+}
+
+export function getFileContributors(path: string): Promise<Author[]> {
+	return cached(fileContributorCache, path, () => loadFileContributors(path));
 }

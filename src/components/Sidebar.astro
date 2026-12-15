@@ -2,6 +2,8 @@
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import { getFileContributors } from "../lib/github";
 
 const sections = [
 	{
@@ -69,6 +71,8 @@ const sourcePath = ["md", "mdx"]
 	)
 	.find((path) => existsSync(path));
 
+const contributors = sourcePath ? await getFileContributors(sourcePath) : [];
+
 let commit: { author: string; date: string; hash: string } | undefined;
 if (sourcePath) {
 	try {
@@ -112,6 +116,23 @@ if (sourcePath) {
 	</nav>
 	{sourcePath && (
 		<div class="flex flex-col gap-2 text-xs text-end">
+			<div class="flex flex-wrap justify-end gap-1">
+				{contributors.map(({ login, html_url, avatar_url }) => (
+					<a href={html_url} title={login}>
+						<Image
+							src={avatar_url}
+							width={24}
+							height={24}
+							densities={[1, 2]}
+							layout="none"
+							alt={login}
+							class="size-6 rounded-full"
+							loading="lazy"
+							fetchpriority="low"
+						/>
+					</a>
+				))}
+			</div>
 			{commit && (
 				<a
 					href={`https://github.com/skywardmc/skywardmc.org/commit/${commit.hash}`}
