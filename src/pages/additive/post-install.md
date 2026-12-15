@@ -17,7 +17,7 @@ These mods only run client-side, in singleplayer and multiplayer.
 
 - **[AsyncParticles](https://modrinth.com/mod/asyncparticles)**: Various particle optimizations. AsyncParticles may be a little faster than the included Particle Core. However, it has known compatibility issues and can cause problems.
 - **[GLA](https://modrinth.com/mod/gla)**: Adds OpenGL 4.6 support on macOS. Not included as it's experimental and only benefits macOS.
-- **[Gnetum](https://modrinth.com/mod/gnetum)**: Distribute HUD updates over multiple frames to improve performance. Not included as, in the case of an undiscovered incompatibility issue, the mod can cause intense flickering which is bad for those with photosensitivity.
+- **[Gnetum](https://modrinth.com/mod/gnetum)**: Distribute HUD updates over multiple frames to improve performance. Not included as, in the case of an undiscovered incompatibility issue, the mod can cause intense flickering which can be problematic for those with photosensitivity.
 - **[Nvidium](https://modrinth.com/mod/nvidium)**: Replacement rendering backend for Sodium that uses Nvidia-only OpenGL extensions to increase FPS by a significant amount. It is currently considered a beta, so it's not included out of the box.
 - **[Slipstream](https://modrinth.com/mod/slipstream)**: Optimizes frame presentation on macOS. Not included as it's experimental and only benefits macOS.
 
@@ -38,7 +38,7 @@ These mods only run in singleplayer or server-side.
 
 Please see <https://exa.y2k.diy/garden/jvm-args> for information on JVM arguments, what Java distribution you should use for Minecraft, and how much memory you should allocate to the game.
 
-This modpack can run with memory allocations as low as 512MB, and possibly even lower thanks to Adrenaline's memory optimizations, but it's not recommended to go below 1GB. 2-4GB is fine for most lightly modded instances such as Adrenaline and Additive.
+As for memory allocation, 2-4GB is fine for most lightly modded instances such as Adrenaline and Additive. This modpack _can_ run with memory allocations as low as 512MB, and possibly even lower (not actively tested), but it's not recommended to go below 1GB.
 
 ## Important game settings to keep note of
 

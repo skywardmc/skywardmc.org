@@ -20,4 +20,4 @@ We generally try to not include mods, or features of mods, that cause many incom
 
 ## Having other issues
 
-You can ask for help in our support channels on [Discord](/discord) or [Matrix](/matrix). Please keep in mind that support is completely volunteer-based and you may not get a response immediately or at all.
+You can ask for help in our support channels on [Discord](/discord) or [Matrix](/matrix). Please keep in mind that support is volunteer-based and you may not get a response immediately or at all.
