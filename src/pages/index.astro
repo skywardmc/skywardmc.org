@@ -2,6 +2,18 @@
 import Layout from "../layouts/Layout.astro";
 import IconLink from "../components/IconLink.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import CreditsCarousel from "../components/CreditsCarousel.astro";
+import { getModrinthAuthors } from "../lib/modrinth";
+import { projects } from "../lib/projects";
+
+const authorLists = await Promise.all(
+	Object.values(projects).map(({ pack }) => getModrinthAuthors(pack)),
+);
+const authors = [
+	...new Map(
+		authorLists.flat().map((author) => [author.href, author]),
+	).values(),
+].sort((a, b) => a.name.localeCompare(b.name));
 ---
 
 <Layout
@@ -84,4 +96,9 @@ import ProjectCard from "../components/ProjectCard.astro";
 			<a href="https://devins.page">devins.page</a>.
 		</p>
 	</section>
+	<CreditsCarousel
+		label="Special thanks to the amazing mod developers who make our projects possible..."
+		users={authors}
+		class="text-end"
+	/>
 </Layout>

@@ -27,6 +27,14 @@
 	--font-title: var(--font-montserrat);
 	--font-sans: var(--font-atkinson-next);
 	--font-mono: var(--font-atkinson-mono);
+
+	--animate-credits-scroll: credits-scroll linear infinite;
+
+	@keyframes credits-scroll {
+		to {
+			transform: translateX(-50%);
+		}
+	}
 }
 
 :root {

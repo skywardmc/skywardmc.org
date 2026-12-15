@@ -1,0 +1,85 @@
+---
+import { Image } from "astro:assets";
+
+import { getAvatarColors } from "../lib/avatar";
+import type { ModrinthAccount } from "../lib/modrinth";
+
+interface Props {
+	label: string;
+	users: ModrinthAccount[];
+	class?: string;
+}
+
+const { label, users, class: className } = Astro.props;
+
+const coloredUsers = await Promise.all(
+	users.map(async (user) => ({
+		...user,
+		avatarColors: user.avatarUrl
+			? await getAvatarColors(user.avatarUrl)
+			: undefined,
+	})),
+);
+const rows = [0, 1]
+	.map((row) => coloredUsers.filter((_, index) => index % 2 === row))
+	.filter((row) => row.length > 0);
+---
+
+{rows.length > 0 && (
+	<div class:list={["mt-4 flex flex-col gap-4", className]}>
+		<p>{label}</p>
+		<div class="group flex flex-col gap-2">
+			{rows.map((row, rowIndex) => (
+				<div class="overflow-hidden motion-reduce:overflow-x-auto mask-[linear-gradient(to_right,transparent,black_1.5rem,black_calc(100%-1.5rem),transparent)]">
+					<div
+						class:list={[
+							"flex w-max animate-credits-scroll motion-reduce:animate-none group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]",
+							rowIndex % 2 && "[animation-direction:reverse]",
+						]}
+						style={`animation-duration: ${row.length * 4}s`}
+					>
+						{[0, 1].map((copy) => (
+							<ul
+								class:list={[
+									"flex shrink-0 gap-2 pe-2",
+									copy === 1 && "motion-reduce:hidden",
+								]}
+								aria-hidden={copy === 1 ? "true" : undefined}
+							>
+								{row.map(({ name, href, avatarUrl, avatarColors }) => (
+									<li>
+										<a
+											href={href}
+											tabindex={copy === 1 ? -1 : undefined}
+											class="inline-flex gap-1 items-center hover:underline px-2 py-0.5 rounded-xs whitespace-nowrap bg-skywardmc-offwhite dark:bg-skywardmc-offgray"
+											style={
+												avatarColors
+													? `background-color: ${avatarColors.background}; color: ${avatarColors.foreground}`
+													: undefined
+											}
+										>
+											{avatarUrl && (
+												<Image
+													src={avatarUrl}
+													width={16}
+													height={16}
+													densities={[1, 2]}
+													layout="none"
+													alt=""
+													class="size-4 shrink-0 rounded-xs"
+													loading="eager"
+													fetchpriority="low"
+												/>
+											)}
+											<span>{name}</span>
+										</a>
+									</li>
+								))}
+							</ul>
+						))}
+					</div>
+				</div>
+			))}
+		</div>
+	</div>
+)}

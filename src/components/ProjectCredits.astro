@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 
+import CreditsCarousel from "./CreditsCarousel.astro";
 import { getAvatarColors } from "../lib/avatar";
 import { getGitHubContributors, getGitHubUsers } from "../lib/github";
 import { getModrinthAuthors } from "../lib/modrinth";
@@ -58,13 +59,6 @@ const creditSections: { label: string; users: CreditUser[] }[] = [
 		users: githubUsers.filter(
 			({ username }) => !maintainerDates.has(username.toLowerCase()),
 		),
-	},
-	{
-		label:
-			"Special thanks to these amazing people, who make " +
-			project +
-			" possible...",
-		users: authors,
 	},
 ].filter(({ users }) => users.length > 0);
 const coloredCreditSections = await Promise.all(
@@ -150,4 +144,10 @@ const alignment = {
 			</div>
 		</div>
 	))}
+
+	<CreditsCarousel
+		label={`Special thanks to the amazing mod developers who make ${project} possible...`}
+		users={authors}
+		class={alignment.text}
+	/>
 </div>
