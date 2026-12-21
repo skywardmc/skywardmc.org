@@ -23,5 +23,5 @@ async function loadAvatarColors(
 }
 
 export function getAvatarColors(url: string) {
-	return cached(colorCache, url, () => loadAvatarColors(url));
+	return cached(colorCache, url, () => loadAvatarColors(url), undefined);
 }

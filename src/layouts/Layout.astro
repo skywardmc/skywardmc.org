@@ -1,12 +1,18 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
+import Sidebar from "../components/Sidebar.astro";
 
-const { title, description, style = "skywardmc" } = Astro.props;
+const { title, description, style = "skywardmc", sidebar } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} style={style}>
+<BaseLayout
+	title={title}
+	description={description}
+	style={style}
+	sidebar={sidebar}
+>
 	<section
-		class="p-6 px-4 sm:px-6 sm:mx-2 sm:rounded-sm bg-skywardmc-white dark:bg-skywardmc-black sm:dark:bg-skywardmc-gray"
+		class="flex-1 min-w-0 py-6 px-4 sm:px-6 sm:rounded-sm bg-skywardmc-white dark:bg-skywardmc-black sm:dark:bg-skywardmc-gray"
 		data-pagefind-body
 	>
 		<h1 class="sr-only" data-pagefind-meta="title">
@@ -14,4 +20,5 @@ const { title, description, style = "skywardmc" } = Astro.props;
 		</h1>
 		<slot />
 	</section>
+	{sidebar && <Sidebar />}
 </BaseLayout>

@@ -1,9 +1,15 @@
 ---
-import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
-import { Icon } from "astro-icon/components";
-import { Image } from "astro:assets";
-import { getFileContributors } from "../lib/github";
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+	headings?: MarkdownHeading[];
+}
+
+const { headings = [] } = Astro.props;
+const outline = headings.filter(
+	({ depth, slug }) => depth <= 3 && slug !== "footnote-label",
+);
+const path = Astro.url.pathname.replace(/\/$/, "");
 
 const sections = [
 	{
@@ -56,106 +62,118 @@ const sections = [
 			{ label: "Performance features", href: "/hammer/performance-features" },
 			{ label: "Config changes", href: "/hammer/config-changes" },
 			{ label: "Troubleshooting", href: "/hammer/troubleshooting" },
+			{ label: "Credits", href: "/hammer/credits" },
 		],
 	},
 	{
 		path: "/drill",
-		links: [],
+		links: [
+			{ label: "Home", href: "/drill" },
+			{ label: "Credits", href: "/drill/credits" },
+		],
 	},
 ];
-
-const sourcePath = ["md", "mdx"]
-	.map(
-		(extension) =>
-			`src/pages/${Astro.url.pathname.replace(/^\/+|\/+$/g, "")}.${extension}`,
-	)
-	.find((path) => existsSync(path));
-
-const contributors = sourcePath ? await getFileContributors(sourcePath) : [];
-
-let commit: { author: string; date: string; hash: string } | undefined;
-if (sourcePath) {
-	try {
-		const [author, date, hash] = execFileSync(
-			"git",
-			["log", "-1", "--format=%an%n%aI%n%H", "--", sourcePath],
-			{ encoding: "utf8" },
-		)
-			.trim()
-			.split("\n");
-
-		if (author && date && hash) commit = { author, date, hash };
-	} catch {}
-}
 ---
 
 <aside
-	class="flex flex-col gap-4 md:w-48 p-6 px-4 sm:px-6 md:ps-0 sm:rounded-sm md:rounded-none md:rounded-r-sm bg-skywardmc-white dark:bg-skywardmc-black sm:dark:bg-skywardmc-gray"
+	class="flex flex-col gap-8 py-6 px-4 sm:px-6 lg:px-4 lg:w-48 lg:sticky lg:top-7 lg:max-h-[calc(100dvh-1.75rem)] lg:overflow-y-auto sm:rounded-sm max-lg:bg-skywardmc-white max-lg:dark:bg-skywardmc-black max-lg:sm:dark:bg-skywardmc-gray"
 	id="sidebar"
 >
-	<h1 class="text-xl font-bold">Pages</h1>
-	<nav class="flex flex-col gap-1">
-		{sections
-			.find((section) =>
-				Astro.url.pathname.replace(/\/$/, "").startsWith(section.path),
-			)
-			?.links.map((link) => (
-				<a
-					class:list={[
-						"p-3 py-1 rounded-xs",
-						Astro.url.pathname.replace(/\/$/, "") ===
-						link.href.replace(/\/$/, "")
-							? "border-s-4 bg-skywardmc-offwhite dark:bg-skywardmc-offgray"
-							: "bg-skywardmc-offwhite/60 hover:bg-skywardmc-offwhite dark:bg-skywardmc-offgray/60 dark:hover:bg-skywardmc-offgray",
-					]}
-					href={link.href}
-				>
-					{link.label}
-				</a>
-			))}
-	</nav>
-	{sourcePath && (
-		<div class="flex flex-col gap-2 text-xs text-end">
-			<div class="flex flex-wrap justify-end gap-1">
-				{contributors.map(({ login, html_url, avatar_url }) => (
-					<a href={html_url} title={login}>
-						<Image
-							src={avatar_url}
-							width={24}
-							height={24}
-							densities={[1, 2]}
-							layout="none"
-							alt={login}
-							class="size-6 rounded-full"
-							loading="lazy"
-							fetchpriority="low"
-						/>
+	<div class="flex flex-col gap-4">
+		<h2 class="text-xl font-bold">Pages</h2>
+		<nav class="flex flex-col gap-1">
+			{sections
+				.find((section) => path.startsWith(section.path))
+				?.links.map((link) => (
+					<a
+						class:list={[
+							"px-3 py-1 lg:px-4 lg:leading-snug rounded-xs lg:-mx-4 lg:rounded-s-none",
+							path === link.href
+								? "side-tab-active max-lg:border-s-4 max-lg:bg-skywardmc-offwhite max-lg:dark:bg-skywardmc-offgray lg:bg-skywardmc-white lg:dark:bg-skywardmc-gray"
+								: "max-lg:bg-skywardmc-offwhite/60 max-lg:hover:bg-skywardmc-offwhite max-lg:dark:bg-skywardmc-offgray/60 max-lg:dark:hover:bg-skywardmc-offgray lg:hover:bg-skywardmc-white/40 lg:dark:hover:bg-skywardmc-gray/40",
+						]}
+						href={link.href}
+					>
+						{link.label}
 					</a>
 				))}
-			</div>
-			{commit && (
-				<a
-					href={`https://github.com/skywardmc/skywardmc.org/commit/${commit.hash}`}
-					class="opacity-75"
-				>
-					Last edit: {commit.author}
-					<time class="block" datetime={commit.date}>
-						{new Date(commit.date).toLocaleString("en-US", {
-							dateStyle: "medium",
-							timeStyle: "short",
-							timeZone: "UTC",
-						})}{" "}
-						UTC
-					</time>
-				</a>
-			)}
-			<a
-				href={`https://github.com/skywardmc/skywardmc.org/edit/main/${sourcePath}`}
-				class="flex items-center justify-end gap-2 rounded-xs opacity-50"
-			>
-				<Icon name="lucide:pen-line" />
-				Edit this page
-			</a>
+		</nav>
+	</div>
+	{outline.length > 0 && (
+		<div class="flex flex-col gap-4">
+			<h2 class="text-xl font-bold">On this page</h2>
+			<nav class="flex flex-col gap-2 text-sm leading-snug" data-outline>
+				{outline.map(({ depth, slug, text }) => (
+					<a
+						class:list={[
+							"opacity-75 hover:opacity-100 data-active:opacity-100",
+							depth === 3 && "ps-3",
+						]}
+						href={`#${slug}`}
+					>
+						{text}
+					</a>
+				))}
+			</nav>
 		</div>
 	)}
 </aside>
+
+<script>
+	const links = [
+		...document.querySelectorAll<HTMLAnchorElement>("[data-outline] a"),
+	];
+	const headings = links.map((link) =>
+		document.getElementById(decodeURIComponent(link.hash.slice(1))),
+	);
+
+	addEventListener("scroll", () => {
+		const active =
+			scrollY > 0 &&
+			headings.findLastIndex(
+				(heading) => heading!.getBoundingClientRect().top < innerHeight / 4,
+			);
+		links.forEach((link, i) =>
+			link.toggleAttribute("data-active", i === active),
+		);
+	});
+</script>
+
+<style>
+	@media (min-width: 64rem) {
+		.side-tab-active {
+			position: relative;
+			--tab-active-bg: var(--color-skywardmc-white);
+		}
+
+		.side-tab-active::before,
+		.side-tab-active::after {
+			content: "";
+			position: absolute;
+			left: 0;
+			width: var(--radius-xs);
+			height: var(--radius-xs);
+			pointer-events: none;
+		}
+
+		.side-tab-active::before {
+			top: calc(var(--radius-xs) * -1);
+			border-bottom-left-radius: var(--radius-xs);
+			box-shadow: calc(var(--radius-xs) / -2) calc(var(--radius-xs) / 2) 0
+				calc(var(--radius-xs) / 2) var(--tab-active-bg);
+		}
+
+		.side-tab-active::after {
+			bottom: calc(var(--radius-xs) * -1);
+			border-top-left-radius: var(--radius-xs);
+			box-shadow: calc(var(--radius-xs) / -2) calc(var(--radius-xs) / -2) 0
+				calc(var(--radius-xs) / 2) var(--tab-active-bg);
+		}
+	}
+
+	@media (min-width: 64rem) and (prefers-color-scheme: dark) {
+		.side-tab-active {
+			--tab-active-bg: var(--color-skywardmc-gray);
+		}
+	}
+</style>

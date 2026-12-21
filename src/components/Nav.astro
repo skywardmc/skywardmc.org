@@ -8,6 +8,12 @@ interface NavItem {
 	alignEnd?: boolean;
 }
 
+interface Props {
+	sidebar?: boolean;
+}
+
+const { sidebar } = Astro.props;
+
 const navItems: NavItem[] = [
 	{ href: "/", icon: "lucide:house", label: "Home" },
 	{ href: "/adrenaline", icon: "lucide:syringe", label: "Adrenaline" },
@@ -18,7 +24,12 @@ const navItems: NavItem[] = [
 ];
 ---
 
-<nav class="flex gap-1 px-2 sm:px-4 overflow-x-auto sticky top-0 z-50 bg-skywardmc-offwhite dark:bg-skywardmc-offgray">
+<nav
+	class:list={[
+		"flex gap-1 px-2 sm:px-4 overflow-x-auto sticky top-0 z-50 bg-skywardmc-offwhite dark:bg-skywardmc-offgray",
+		sidebar && "lg:max-2xl:pe-52",
+	]}
+>
 	{navItems.map((item) => {
 		const isActive =
 			item.href === "/"

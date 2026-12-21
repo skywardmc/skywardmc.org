@@ -84,5 +84,5 @@ async function loadModrinthAuthors(pack: string): Promise<ModrinthAccount[]> {
 }
 
 export function getModrinthAuthors(pack: string): Promise<ModrinthAccount[]> {
-	return cached(authorCache, pack, () => loadModrinthAuthors(pack));
+	return cached(authorCache, pack, () => loadModrinthAuthors(pack), []);
 }

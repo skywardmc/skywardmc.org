@@ -1,9 +1,9 @@
 ---
-import { Icon } from "astro-icon/components";
 import BaseLayout from "./BaseLayout.astro";
+import PageInfo from "../components/PageInfo.astro";
 import Sidebar from "../components/Sidebar.astro";
 
-const { frontmatter } = Astro.props;
+const { frontmatter, headings, file } = Astro.props;
 const { title, description, style = "skywardmc" } = frontmatter;
 ---
 
@@ -11,20 +11,17 @@ const { title, description, style = "skywardmc" } = frontmatter;
 	title={`${title} - ${style.charAt(0).toUpperCase() + style.slice(1)}`}
 	description={description}
 	style={style}
+	sidebar
 >
-	<a href="#sidebar" class="text-2xl md:hidden" slot="header-end">
-		<Icon name="lucide:square-menu" />
-	</a>
-	<div class="sm:mx-2 flex flex-col gap-2 md:gap-0 md:flex-row">
-		<section class="flex-1 w-full min-w-0 overflow-x-auto py-6 px-4 sm:px-6 sm:rounded-sm md:rounded-none md:rounded-l-sm bg-skywardmc-white dark:bg-skywardmc-black sm:dark:bg-skywardmc-gray">
-			<div
-				data-pagefind-body
-				class="prose prose-skywardmc dark:prose-invert max-w-full wrap-break-word prose-img:w-full prose-img:rounded-xs"
-			>
-				<h1 data-pagefind-meta="title">{title}</h1>
-				<slot />
-			</div>
-		</section>
-		<Sidebar />
-	</div>
+	<section class="flex-1 min-w-0 overflow-x-auto py-6 px-4 sm:px-6 sm:rounded-sm bg-skywardmc-white dark:bg-skywardmc-black sm:dark:bg-skywardmc-gray">
+		<div
+			data-pagefind-body
+			class="prose prose-skywardmc dark:prose-invert max-w-full wrap-break-word prose-img:w-full prose-img:rounded-xs"
+		>
+			<h1 data-pagefind-meta="title">{title}</h1>
+			<slot />
+		</div>
+		<PageInfo file={file} />
+	</section>
+	<Sidebar headings={headings} />
 </BaseLayout>

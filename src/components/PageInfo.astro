@@ -1,0 +1,79 @@
+---
+import { execFileSync } from "node:child_process";
+import { relative } from "node:path";
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import { getFileContributors } from "../lib/github";
+
+interface Props {
+	file: string;
+}
+
+const sourcePath = relative(process.cwd(), Astro.props.file);
+const contributors = await getFileContributors(sourcePath);
+
+let commit: { date: string; hash: string } | undefined;
+try {
+	const [date, hash] = execFileSync(
+		"git",
+		["log", "-1", "--format=%aI%n%H", "--", sourcePath],
+		{ encoding: "utf8" },
+	)
+		.trim()
+		.split("\n");
+
+	if (hash) commit = { date, hash };
+} catch {}
+---
+
+<div class="flex flex-wrap items-end gap-2 mt-8 text-xs">
+	{contributors.length > 0 && (
+		<div class="flex flex-col gap-1">
+			<span class="opacity-75">Contributed by...</span>
+			<div class="flex flex-wrap items-center gap-1">
+				{contributors.map(({ name, href, avatarUrl }) => (
+					<a href={href} title={name}>
+						<Image
+							src={avatarUrl}
+							width={16}
+							height={16}
+							densities={[1, 2]}
+							layout="none"
+							alt={name}
+							class="size-4 rounded-full"
+							loading="lazy"
+							fetchpriority="low"
+						/>
+					</a>
+				))}
+				<span class="opacity-75">
+					{contributors.map(({ name }) => name).join(", ")}
+				</span>
+			</div>
+		</div>
+	)}
+	<div class="flex flex-col gap-1 basis-full sm:basis-auto sm:ms-auto sm:items-end opacity-75">
+		<a
+			href={`https://github.com/skywardmc/skywardmc.org/edit/main/${sourcePath}`}
+			class="flex items-center gap-2"
+		>
+			<Icon name="lucide:pen-line" />
+			Edit this page
+		</a>
+		{commit && (
+			<a
+				href={`https://github.com/skywardmc/skywardmc.org/commit/${commit.hash}`}
+			>
+				Last edit:{" "}
+				<time datetime={commit.date}>
+					{new Date(commit.date).toLocaleString("en-US", {
+						dateStyle: "medium",
+						timeStyle: "short",
+						timeZone: "UTC",
+					})}{" "}
+					UTC
+				</time>
+			</a>
+		)}
+	</div>
+</div>
